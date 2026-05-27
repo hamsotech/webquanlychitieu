@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thông Tin Tài Khoản - MoneyTracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-wallet"></i> MoneyTracker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-chart-line"></i> Quản Lý</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tips.html">Mẹo Tiết Kiệm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="achievements.html">Thành Tựu</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="profile.html"><i class="fas fa-user"></i> Tài Khoản</a></li>
+                    <li class="nav-item"><a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Cài Đặt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="dark-mode-toggle"><i class="fas fa-moon"></i><span> Tối</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container profile-container">
+
+        <!-- Profile Hero -->
+        <div class="profile-hero">
+            <div class="d-flex flex-column flex-md-row align-items-md-center gap-3">
+                <div class="profile-avatar" onclick="changeAvatar()" title="Đổi ảnh đại diện">
+                    <span id="avatarInitials">--</span>
+                    <div class="profile-avatar-edit"><i class="fas fa-camera"></i></div>
+                </div>
+                <div>
+                    <h3 class="fw-bold mb-1" id="profileName">--</h3>
+                    <p class="mb-1 opacity-85" id="profileEmail">--</p>
+                    <span class="badge" style="background:rgba(255,255,255,0.25);color:#fff;font-size:.8rem;">
+                        <i class="fas fa-star"></i> Thành viên tiêu chuẩn
+                    </span>
+                </div>
+            </div>
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <span class="profile-stat-value" id="statTransactions">0</span>
+                    <span class="profile-stat-label">Giao Dịch</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-value" id="statSavings">0đ</span>
+                    <span class="profile-stat-label">Tiết Kiệm</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="profile-stat-value" id="statDays">0</span>
+                    <span class="profile-stat-label">Ngày Sử Dụng</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+
+                <!-- Basic Info -->
+                <div class="profile-section-card">
+                    <div class="profile-section-title">
+                        <i class="fas fa-id-card"></i> Thông Tin Cá Nhân
+                        <button class="btn btn-sm btn-outline-primary ms-auto" data-bs-toggle="modal" data-bs-target="#editInfoModal">
+                            <i class="fas fa-edit"></i> Chỉnh Sửa
+                        </button>
+                    </div>
+
+                    <!-- View mode -->
+                    <div id="viewInfo">
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-user fa-fw text-muted me-1"></i> Họ và Tên</span>
+                            <span class="info-value" id="infoName">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-envelope fa-fw text-muted me-1"></i> Email</span>
+                            <span class="info-value" id="infoEmail">--</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-phone fa-fw text-muted me-1"></i> Điện Thoại</span>
+                            <span class="info-value" id="infoPhone">Chưa cập nhật</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-birthday-cake fa-fw text-muted me-1"></i> Ngày Sinh</span>
+                            <span class="info-value" id="infoDob">Chưa cập nhật</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-map-marker-alt fa-fw text-muted me-1"></i> Địa Chỉ</span>
+                            <span class="info-value" id="infoAddress">Chưa cập nhật</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label"><i class="fas fa-calendar fa-fw text-muted me-1"></i> Ngày Tham Gia</span>
+                            <span class="info-value" id="infoJoined">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Edit mode -->
+                    <div id="editInfo" style="display:none;">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Họ</label>
+                                <input type="text" class="form-control" id="editFirstName">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Tên</label>
+                                <input type="text" class="form-control" id="editLastName">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Điện Thoại</label>
+                                <input type="tel" class="form-control" id="editPhone" placeholder="0901234567">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Ngày Sinh</label>
+                                <input type="date" class="form-control" id="editDob">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Địa Chỉ</label>
+                                <input type="text" class="form-control" id="editAddress" placeholder="Số nhà, đường, quận, thành phố">
+                            </div>
+                            <div class="col-12 d-flex gap-2">
+                                <button class="btn btn-primary" onclick="saveInfo()"><i class="fas fa-save"></i> Lưu</button>
+                                <button class="btn btn-outline-secondary" onclick="toggleEdit('info', true)">Hủy</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Modal -->
+                    <div class="modal fade" id="editInfoModal" tabindex="-1">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title"><i class="fas fa-id-card me-2"></i>Chỉnh Sửa Thông Tin</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="row g-3">
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold">Họ</label>
+                                            <input type="text" class="form-control" id="m_editFirstName">
+                                        </div>
+                                        <div class="col-6">
+                                            <label class="form-label fw-semibold">Tên</label>
+                                            <input type="text" class="form-control" id="m_editLastName">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Điện Thoại</label>
+                                            <input type="tel" class="form-control" id="m_editPhone" placeholder="0901234567">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label fw-semibold">Ngày Sinh</label>
+                                            <input type="date" class="form-control" id="m_editDob">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label fw-semibold">Địa Chỉ</label>
+                                            <input type="text" class="form-control" id="m_editAddress">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                    <button class="btn btn-primary" onclick="saveInfoModal()">
+                                        <i class="fas fa-save"></i> Lưu
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Change Password -->
+                <div class="profile-section-card">
+                    <div class="profile-section-title">
+                        <i class="fas fa-lock"></i> Đổi Mật Khẩu
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">Mật Khẩu Hiện Tại</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="currentPwd" placeholder="Nhập mật khẩu hiện tại">
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePass('currentPwd', this)" tabindex="-1"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="error-message" id="currentPwdError"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Mật Khẩu Mới</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="newPwd" placeholder="Tối thiểu 8 ký tự">
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePass('newPwd', this)" tabindex="-1"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="error-message" id="newPwdError"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Xác Nhận Mật Khẩu Mới</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="confPwd" placeholder="Nhập lại mật khẩu mới">
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePass('confPwd', this)" tabindex="-1"><i class="fas fa-eye"></i></button>
+                            </div>
+                            <div class="error-message" id="confPwdError"></div>
+                        </div>
+                        <div class="col-12">
+                            <button class="btn btn-primary" onclick="changePassword()"><i class="fas fa-key"></i> Đổi Mật Khẩu</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <!-- Achievements summary -->
+                <div class="profile-section-card">
+                    <div class="profile-section-title"><i class="fas fa-trophy"></i> Thành Tựu Đạt Được</div>
+                    <div id="achievementBadges">
+                        <p class="text-muted small">Chưa có thành tựu nào. Hãy bắt đầu theo dõi chi tiêu!</p>
+                    </div>
+                    <a href="achievements.html" class="btn btn-outline-primary btn-sm w-100 mt-2">
+                        <i class="fas fa-medal"></i> Xem Tất Cả
+                    </a>
+                </div>
+
+                <!-- Account Actions -->
+                <div class="profile-section-card">
+                    <div class="profile-section-title"><i class="fas fa-tools"></i> Quản Lý Tài Khoản</div>
+                    <div class="d-grid gap-2">
+                        <a href="settings.html" class="btn btn-outline-secondary">
+                            <i class="fas fa-cog"></i> Cài Đặt Ứng Dụng
+                        </a>
+                        <button class="btn btn-outline-warning" onclick="exportData()">
+                            <i class="fas fa-download"></i> Xuất Dữ Liệu (JSON)
+                        </button>
+                        <button class="btn btn-outline-danger" onclick="confirmDeleteAccount()">
+                            <i class="fas fa-trash-alt"></i> Xóa Tài Khoản
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-3 mt-4">
+        <div class="container text-center">
+            <p class="mb-0 opacity-75">&copy; 2024 MoneyTracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        // Auth check
+        if (localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'login.html';
+
+        const currentUser = localStorage.getItem('currentUser');
+        let userData = JSON.parse(localStorage.getItem('user_' + currentUser)) || {};
+
+        function loadProfile() {
+            const fullName = (userData.firstName || '') + ' ' + (userData.lastName || '');
+            const initials = ((userData.firstName || '?')[0] + (userData.lastName || '?')[0]).toUpperCase();
+
+            document.getElementById('avatarInitials').textContent = initials;
+            document.getElementById('profileName').textContent = fullName;
+            document.getElementById('profileEmail').textContent = currentUser;
+            document.getElementById('infoName').textContent = fullName;
+            document.getElementById('infoEmail').textContent = currentUser;
+            document.getElementById('infoPhone').textContent = userData.phone || 'Chưa cập nhật';
+            document.getElementById('infoDob').textContent = userData.dob ? new Date(userData.dob).toLocaleDateString('vi-VN') : 'Chưa cập nhật';
+            document.getElementById('infoAddress').textContent = userData.address || 'Chưa cập nhật';
+            document.getElementById('infoJoined').textContent = userData.registeredDate ? new Date(userData.registeredDate).toLocaleDateString('vi-VN') : '--';
+
+            // Stats
+            const transactions = JSON.parse(localStorage.getItem('transactions_' + currentUser)) || [];
+            let income = 0, expense = 0;
+            transactions.forEach(t => { if (t.type === 'income') income += t.amount; else expense += t.amount; });
+            const savings = income - expense;
+            document.getElementById('statTransactions').textContent = transactions.length;
+            document.getElementById('statSavings').textContent = savings > 0 ? (savings / 1000000).toFixed(1) + 'M' : '0đ';
+
+            if (userData.registeredDate) {
+                const days = Math.floor((Date.now() - new Date(userData.registeredDate)) / 86400000);
+                document.getElementById('statDays').textContent = days;
+            }
+
+            // Achievements
+            if (transactions.length >= 1) {
+                document.getElementById('achievementBadges').innerHTML = `
+                    <span class="badge-achievement mb-2 d-inline-flex"><i class="fas fa-star"></i> Giao dịch đầu tiên</span><br>
+                    ${transactions.length >= 10 ? '<span class="badge-achievement mb-2 d-inline-flex"><i class="fas fa-fire"></i> 10 giao dịch</span><br>' : ''}
+                    ${savings > 0 ? '<span class="badge-achievement d-inline-flex"><i class="fas fa-piggy-bank"></i> Tiết kiệm dương</span>' : ''}
+                `;
+            }
+        }
+
+        function toggleEdit(section, cancel) {
+            const view = document.getElementById('view' + section.charAt(0).toUpperCase() + section.slice(1));
+            const edit = document.getElementById('edit' + section.charAt(0).toUpperCase() + section.slice(1));
+            if (cancel || view.style.display !== 'none') {
+                view.style.display = 'block'; edit.style.display = 'none';
+            } else {
+                view.style.display = 'none'; edit.style.display = 'block';
+                document.getElementById('editFirstName').value = userData.firstName || '';
+                document.getElementById('editLastName').value  = userData.lastName  || '';
+                document.getElementById('editPhone').value     = userData.phone     || '';
+                document.getElementById('editDob').value       = userData.dob       || '';
+                document.getElementById('editAddress').value   = userData.address   || '';
+            }
+        }
+
+        function saveInfo() {
+            userData.firstName = document.getElementById('editFirstName').value.trim();
+            userData.lastName  = document.getElementById('editLastName').value.trim();
+            userData.phone     = document.getElementById('editPhone').value.trim();
+            userData.dob       = document.getElementById('editDob').value;
+            userData.address   = document.getElementById('editAddress').value.trim();
+            localStorage.setItem('user_' + currentUser, JSON.stringify(userData));
+            loadProfile();
+            toggleEdit('info', true);
+            NotificationSystem.show('Thông tin đã được cập nhật!', 'success');
+        }
+
+        function changePassword() {
+            const curPwd  = document.getElementById('currentPwd').value;
+            const newPwd  = document.getElementById('newPwd').value;
+            const confPwd = document.getElementById('confPwd').value;
+            ['currentPwdError','newPwdError','confPwdError'].forEach(id => document.getElementById(id).classList.remove('show'));
+            let valid = true;
+            if (curPwd !== userData.password) {
+                document.getElementById('currentPwdError').textContent = 'Mật khẩu hiện tại không đúng';
+                document.getElementById('currentPwdError').classList.add('show'); valid = false;
+            }
+            if (newPwd.length < 8) {
+                document.getElementById('newPwdError').textContent = 'Mật khẩu mới phải có ít nhất 8 ký tự';
+                document.getElementById('newPwdError').classList.add('show'); valid = false;
+            }
+            if (confPwd !== newPwd) {
+                document.getElementById('confPwdError').textContent = 'Mật khẩu không khớp';
+                document.getElementById('confPwdError').classList.add('show'); valid = false;
+            }
+            if (!valid) return;
+            userData.password = newPwd;
+            localStorage.setItem('user_' + currentUser, JSON.stringify(userData));
+            document.getElementById('currentPwd').value = '';
+            document.getElementById('newPwd').value = '';
+            document.getElementById('confPwd').value = '';
+            NotificationSystem.show('Mật khẩu đã được thay đổi thành công!', 'success');
+        }
+
+        function togglePass(id, btn) {
+            const el = document.getElementById(id);
+            el.type = el.type === 'password' ? 'text' : 'password';
+            btn.querySelector('i').classList.toggle('fa-eye');
+            btn.querySelector('i').classList.toggle('fa-eye-slash');
+        }
+
+        function changeAvatar() {
+            NotificationSystem.show('Tính năng đổi ảnh đại diện đang phát triển', 'info');
+        }
+
+        function exportData() {
+            const data = {
+                user: userData,
+                transactions: JSON.parse(localStorage.getItem('transactions_' + currentUser)) || []
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'moneytracker_data.json';
+            a.click();
+            NotificationSystem.show('Đã xuất dữ liệu thành công!', 'success');
+        }
+
+        function confirmDeleteAccount() {
+            if (confirm('Bạn có chắc muốn xóa tài khoản? Hành động này không thể hoàn tác!')) {
+                localStorage.removeItem('user_' + currentUser);
+                localStorage.removeItem('transactions_' + currentUser);
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('currentUser');
+                NotificationSystem.show('Tài khoản đã bị xóa', 'danger');
+                setTimeout(() => window.location.href = 'index.html', 1200);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Khi modal mở thì tự điền dữ liệu hiện tại vào
+        document.getElementById('editInfoModal').addEventListener('show.bs.modal', function() {
+            document.getElementById('m_editFirstName').value = userData.firstName || '';
+            document.getElementById('m_editLastName').value  = userData.lastName  || '';
+            document.getElementById('m_editPhone').value     = userData.phone     || '';
+            document.getElementById('m_editDob').value       = userData.dob       || '';
+            document.getElementById('m_editAddress').value   = userData.address   || '';
+        });
+
+        function saveInfoModal() {
+            userData.firstName = document.getElementById('m_editFirstName').value.trim();
+            userData.lastName  = document.getElementById('m_editLastName').value.trim();
+            userData.phone     = document.getElementById('m_editPhone').value.trim();
+            userData.dob       = document.getElementById('m_editDob').value;
+            userData.address   = document.getElementById('m_editAddress').value.trim();
+            localStorage.setItem('user_' + currentUser, JSON.stringify(userData));
+            loadProfile();
+            bootstrap.Modal.getInstance(document.getElementById('editInfoModal')).hide();
+            NotificationSystem.show('Đã cập nhật thông tin!', 'success');
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

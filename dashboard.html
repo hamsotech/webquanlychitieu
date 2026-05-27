@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Chi Tiêu - MoneyTracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-wallet"></i> MoneyTracker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html"><i class="fas fa-chart-line"></i> Quản Lý</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tips.html">Mẹo Tiết Kiệm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="achievements.html">Thành Tựu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Tài Khoản</a></li>
+                    <li class="nav-item"><a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Cài Đặt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="dark-mode-toggle"><i class="fas fa-moon"></i><span> Tối</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid py-4">
+        <div class="row">
+            <div class="col-12 mb-4">
+                <h2>Xin chào, <span id="userName"></span>! 👋</h2>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card bg-primary text-white">
+                    <div class="card-body" style="position:relative;">
+                        <h6 class="mb-1">Tổng Thu Nhập</h6>
+                        <h3 id="totalIncome">0 đ</h3>
+                        <i class="fas fa-arrow-up fa-2x" style="position:absolute;right:20px;top:20px;opacity:0.3;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card bg-danger text-white">
+                    <div class="card-body" style="position:relative;">
+                        <h6 class="mb-1">Tổng Chi Tiêu</h6>
+                        <h3 id="totalExpense">0 đ</h3>
+                        <i class="fas fa-arrow-down fa-2x" style="position:absolute;right:20px;top:20px;opacity:0.3;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card bg-success text-white">
+                    <div class="card-body" style="position:relative;">
+                        <h6 class="mb-1">Tiết Kiệm</h6>
+                        <h3 id="savings">0 đ</h3>
+                        <i class="fas fa-piggy-bank fa-2x" style="position:absolute;right:20px;top:20px;opacity:0.3;"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card bg-warning text-white">
+                    <div class="card-body" style="position:relative;">
+                        <h6 class="mb-1">Giao Dịch</h6>
+                        <h3 id="transactionCount">0</h3>
+                        <i class="fas fa-list fa-2x" style="position:absolute;right:20px;top:20px;opacity:0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mb-4">
+                <!-- Add transaction form -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-plus-circle text-primary me-1"></i> Thêm Giao Dịch Mới</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="transactionForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Loại</label>
+                                    <select class="form-select" id="type" required>
+                                        <option value="expense">Chi Tiêu</option>
+                                        <option value="income">Thu Nhập</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Danh Mục</label>
+                                    <select class="form-select" id="category" required>
+                                        <option value="food">🍜 Ăn Uống</option>
+                                        <option value="transport">🚗 Di Chuyển</option>
+                                        <option value="shopping">🛍️ Mua Sắm</option>
+                                        <option value="other">📦 Khác</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Số Tiền (VNĐ)</label>
+                                    <input type="number" class="form-control" id="amount" required min="0" placeholder="0">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Ngày</label>
+                                    <input type="date" class="form-control" id="date" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Ghi Chú</label>
+                                    <input type="text" class="form-control" id="note" placeholder="Nhập ghi chú...">
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-plus"></i> Thêm Giao Dịch
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Transaction list -->
+                <div class="card mt-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0"><i class="fas fa-history me-1"></i> Lịch Sử Giao Dịch</h5>
+                        <small class="text-muted">10 giao dịch gần nhất</small>
+                    </div>
+                    <div class="card-body">
+                        <div id="transactionList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <!-- Chart -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-chart-pie me-1"></i> Biểu Đồ Chi Tiêu</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Savings goal -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-bullseye me-1"></i> Mục Tiêu Tiết Kiệm</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <label class="text-muted small">Mục tiêu: <span id="goalAmount">10,000,000 đ</span></label>
+                                <span id="goalPercent" class="small fw-bold">0%</span>
+                            </div>
+                            <div class="progress" style="height:25px;">
+                                <div class="progress-bar bg-success" id="goalProgress" style="width:0%">0%</div>
+                            </div>
+                        </div>
+                        <!-- Nút trigger -->
+                        <button class="btn btn-sm btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#goalModal">
+                            <i class="fas fa-edit"></i> Đặt Mục Tiêu Mới
+                        </button>
+
+                        <!-- Modal -->
+                        <div class="modal fade" id="goalModal" tabindex="-1">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title"><i class="fas fa-bullseye me-2"></i>Đặt Mục Tiêu Tiết Kiệm</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <label class="form-label fw-semibold">Số tiền mục tiêu (VNĐ)</label>
+                                        <input type="number" class="form-control" id="goalInput" placeholder="VD: 10000000" min="0">
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                                        <button class="btn btn-primary" onclick="saveGoalModal()">
+                                            <i class="fas fa-save"></i> Lưu
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'login.html';
+
+        const currentUser = localStorage.getItem('currentUser');
+        const userData = JSON.parse(localStorage.getItem('user_' + currentUser));
+        document.getElementById('userName').textContent = userData.firstName + ' ' + userData.lastName;
+        document.getElementById('date').valueAsDate = new Date();
+
+        let transactions = JSON.parse(localStorage.getItem('transactions_' + currentUser)) || [];
+        let goalAmount = parseInt(localStorage.getItem('mt_goal_' + currentUser)) || 10000000;
+        document.getElementById('goalAmount').textContent = goalAmount.toLocaleString('vi-VN') + ' đ';
+
+        function updateStats() {
+            let totalIncome = 0, totalExpense = 0;
+            transactions.forEach(t => t.type === 'income' ? totalIncome += t.amount : totalExpense += t.amount);
+            const savings = totalIncome - totalExpense;
+
+            document.getElementById('totalIncome').textContent    = totalIncome.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('totalExpense').textContent   = totalExpense.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('savings').textContent        = savings.toLocaleString('vi-VN') + ' đ';
+            document.getElementById('transactionCount').textContent = transactions.length;
+
+            const pct = Math.min(Math.max((savings / goalAmount) * 100, 0), 100);
+            document.getElementById('goalProgress').style.width = pct + '%';
+            document.getElementById('goalProgress').textContent  = pct.toFixed(0) + '%';
+            document.getElementById('goalPercent').textContent   = pct.toFixed(0) + '%';
+        }
+
+        function renderTransactions() {
+            const list = document.getElementById('transactionList');
+            if (transactions.length === 0) {
+                list.innerHTML = '<p class="text-muted text-center py-3"><i class="fas fa-inbox fa-2x d-block mb-2"></i>Chưa có giao dịch nào</p>';
+                return;
+            }
+            const catIcons = { food: '🍜', transport: '🚗', shopping: '🛍️', other: '📦' };
+            list.innerHTML = transactions.slice(-10).reverse().map(t => `
+                <div class="expense-item ${t.category}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>${catIcons[t.category] || ''} ${t.note}</strong>
+                            <br><small>${t.category} — ${t.date}</small>
+                        </div>
+                        <div class="text-end ms-2">
+                            <strong class="${t.type === 'income' ? 'text-success' : 'text-danger'}">
+                                ${t.type === 'income' ? '+' : '−'}${t.amount.toLocaleString('vi-VN')} đ
+                            </strong>
+                            <br>
+                            <button class="btn btn-link btn-sm p-0 text-danger" onclick="deleteTransaction(${t.id})" style="font-size:.75rem;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteTransaction(id) {
+            if (!confirm('Xóa giao dịch này?')) return;
+            transactions = transactions.filter(t => t.id !== id);
+            localStorage.setItem('transactions_' + currentUser, JSON.stringify(transactions));
+            updateStats(); renderTransactions(); updateChart();
+        }
+
+        let chart;
+        function updateChart() {
+            const categories = {};
+            transactions.filter(t => t.type === 'expense').forEach(t => {
+                categories[t.category] = (categories[t.category] || 0) + t.amount;
+            });
+            const ctx = document.getElementById('expenseChart').getContext('2d');
+            if (chart) chart.destroy();
+            if (Object.keys(categories).length === 0) return;
+            const isDark = document.body.classList.contains('dark-mode');
+            chart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(categories).map(c => ({ food:'Ăn Uống', transport:'Di Chuyển', shopping:'Mua Sắm', other:'Khác' })[c] || c),
+                    datasets: [{ data: Object.values(categories), backgroundColor: ['#ff6384','#36a2eb','#ffce56','#4bc0c0'] }]
+                },
+                options: {
+                    plugins: { legend: { labels: { color: isDark ? '#e0e0f0' : '#333' } } }
+                }
+            });
+        }
+        function saveGoalModal() {
+            const val = document.getElementById('goalInput').value;
+            if (!val || isNaN(val)) { 
+                NotificationSystem.show('Vui lòng nhập số tiền hợp lệ', 'warning'); 
+                return; 
+            }
+            goalAmount = parseInt(val);
+            localStorage.setItem('mt_goal_' + currentUser, goalAmount);
+            document.getElementById('goalAmount').textContent = goalAmount.toLocaleString('vi-VN') + ' đ';
+            updateStats();
+            bootstrap.Modal.getInstance(document.getElementById('goalModal')).hide();
+            NotificationSystem.show('Đã lưu mục tiêu: ' + goalAmount.toLocaleString('vi-VN') + ' đ', 'success');
+        }
+
+        document.getElementById('transactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const transaction = {
+                type:     document.getElementById('type').value,
+                category: document.getElementById('category').value,
+                amount:   parseFloat(document.getElementById('amount').value),
+                date:     document.getElementById('date').value,
+                note:     document.getElementById('note').value || 'Không có ghi chú',
+                id:       Date.now()
+            };
+            transactions.push(transaction);
+            localStorage.setItem('transactions_' + currentUser, JSON.stringify(transactions));
+            updateStats(); renderTransactions(); updateChart();
+            this.reset();
+            document.getElementById('date').valueAsDate = new Date();
+            NotificationSystem.show('Đã thêm giao dịch thành công!', 'success');
+        });
+
+        function setGoal() {
+            const goal = prompt('Nhập mục tiêu tiết kiệm (VNĐ):');
+            if (goal && !isNaN(goal)) {
+                goalAmount = parseInt(goal);
+                localStorage.setItem('mt_goal_' + currentUser, goalAmount);
+                document.getElementById('goalAmount').textContent = goalAmount.toLocaleString('vi-VN') + ' đ';
+                updateStats();
+                NotificationSystem.show('Đã đặt mục tiêu: ' + goalAmount.toLocaleString('vi-VN') + ' đ', 'success');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        updateStats(); renderTransactions(); updateChart();
+    </script>
+</body>
+</html>

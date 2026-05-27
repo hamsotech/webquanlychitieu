@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành Tựu - MoneyTracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-wallet"></i> MoneyTracker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-chart-line"></i> Quản Lý</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tips.html">Mẹo Tiết Kiệm</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="achievements.html"><i class="fas fa-trophy"></i> Thành Tựu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Tài Khoản</a></li>
+                    <li class="nav-item"><a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Cài Đặt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Trang Chủ</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="dark-mode-toggle"><i class="fas fa-moon"></i><span> Tối</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+
+        <!-- Header -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1><i class="fas fa-trophy text-warning"></i> Thành Tựu Của Bạn</h1>
+                <p class="text-muted">Tiếp tục tiết kiệm để mở khóa nhiều huy hiệu hơn!</p>
+            </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="row mb-5 g-4 align-items-center">
+            <div class="col-md-4 text-center">
+                <div class="card shadow-sm">
+                    <div class="card-body py-4">
+                        <svg class="progress-ring" viewBox="0 0 160 160">
+                            <circle cx="80" cy="80" r="70" stroke="var(--border-card)" stroke-width="12" fill="transparent"/>
+                            <circle id="progressCircle" class="progress-ring-circle" cx="80" cy="80" r="70"
+                                    stroke="#ffd700" stroke-width="12" fill="transparent"
+                                    stroke-dasharray="440" stroke-dashoffset="440"/>
+                        </svg>
+                        <h3 id="achievementProgress" class="fw-bold mb-1">0%</h3>
+                        <p class="text-muted mb-0">Tiến Độ Hoàn Thành</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="row g-3">
+                    <div class="col-6 col-md-3">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <h2 class="fw-bold mb-1" id="totalAchievements" style="color:var(--primary);">0</h2>
+                                <small class="text-muted">Tổng Thành Tựu</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card bg-success text-white text-center h-100">
+                            <div class="card-body">
+                                <h2 class="fw-bold mb-1" id="unlockedAchievements">0</h2>
+                                <small>Đã Mở Khóa</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card bg-warning text-dark text-center h-100">
+                            <div class="card-body">
+                                <h2 class="fw-bold mb-1" id="points">0</h2>
+                                <small>Điểm</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="card bg-info text-white text-center h-100">
+                            <div class="card-body">
+                                <h2 class="fw-bold mb-1" id="level">1</h2>
+                                <small>Cấp Độ</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Level progress bar -->
+                <div class="card mt-3">
+                    <div class="card-body py-2 px-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span class="text-muted">Tiến độ lên cấp</span>
+                            <span id="levelProgress" class="fw-semibold text-primary">0 / 100 điểm</span>
+                        </div>
+                        <div class="progress" style="height:10px;">
+                            <div class="progress-bar" id="levelBar" style="width:0%;background:linear-gradient(135deg,#667eea,#764ba2);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements grid -->
+        <div class="row g-4" id="achievementsList"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-3 mt-4">
+        <div class="container text-center">
+            <p class="mb-0 opacity-75">&copy; 2024 MoneyTracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        const achievements = [
+            { id: 1, name: 'Bước Đầu Tiên',  desc: 'Thêm giao dịch đầu tiên',          icon: 'fa-star',           color: '#3498db', points: 10,  condition: t => t.length >= 1 },
+            { id: 2, name: 'Kiên Trì',        desc: 'Thêm 10 giao dịch',                icon: 'fa-fire',           color: '#e74c3c', points: 50,  condition: t => t.length >= 10 },
+            { id: 3, name: 'Chuyên Gia',      desc: 'Thêm 50 giao dịch',                icon: 'fa-crown',          color: '#f39c12', points: 100, condition: t => t.length >= 50 },
+            { id: 4, name: 'Tiết Kiệm Nhỏ',  desc: 'Tiết kiệm được 1 triệu đồng',      icon: 'fa-piggy-bank',     color: '#2ecc71', points: 30,  condition: t => calcSavings(t) >= 1000000 },
+            { id: 5, name: 'Tiết Kiệm Lớn',  desc: 'Tiết kiệm được 5 triệu đồng',      icon: 'fa-gem',            color: '#9b59b6', points: 100, condition: t => calcSavings(t) >= 5000000 },
+            { id: 6, name: 'Triệu Phú',       desc: 'Tiết kiệm được 10 triệu đồng',     icon: 'fa-trophy',         color: '#ffd700', points: 200, condition: t => calcSavings(t) >= 10000000 },
+            { id: 7, name: 'Tuần Hoàn Hảo',  desc: 'Ghi chép mỗi ngày trong 7 ngày',  icon: 'fa-calendar-check', color: '#1abc9c', points: 50,  condition: t => checkDays(t, 7) },
+            { id: 8, name: 'Tháng Hoàn Hảo', desc: 'Ghi chép mỗi ngày trong 30 ngày', icon: 'fa-medal',          color: '#e67e22', points: 150, condition: t => checkDays(t, 30) }
+        ];
+
+        function calcSavings(transactions) {
+            return transactions.reduce((acc, t) => acc + (t.type === 'income' ? t.amount : -t.amount), 0);
+        }
+
+        function checkDays(transactions, days) {
+            if (transactions.length < days) return false;
+            const dates = new Set(transactions.map(t => t.date));
+            let streak = 0;
+            for (let i = 0; i < 60; i++) {
+                const d = new Date();
+                d.setDate(d.getDate() - i);
+                const s = d.toISOString().split('T')[0];
+                if (dates.has(s)) { if (++streak >= days) return true; }
+                else streak = 0;
+            }
+            return false;
+        }
+
+        function checkAndUnlock(transactions, unlocked) {
+            let changed = false;
+            achievements.forEach(a => {
+                if (!unlocked.includes(a.id) && a.condition(transactions)) {
+                    unlocked.push(a.id);
+                    changed = true;
+                    if (typeof confetti !== 'undefined') {
+                        confetti({ particleCount: 120, spread: 70, origin: { y: 0.6 } });
+                    }
+                    setTimeout(() => NotificationSystem.show('🎉 Mở khóa thành tựu: ' + a.name, 'success'), 400);
+                }
+            });
+            return changed;
+        }
+
+        function renderAchievements() {
+            const currentUser = localStorage.getItem('currentUser');
+            const transactions = JSON.parse(localStorage.getItem('transactions_' + currentUser)) || [];
+            let unlocked = JSON.parse(localStorage.getItem('achievements_' + currentUser)) || [];
+
+            if (checkAndUnlock(transactions, unlocked)) {
+                localStorage.setItem('achievements_' + currentUser, JSON.stringify(unlocked));
+            }
+
+            // Render cards
+            document.getElementById('achievementsList').innerHTML = achievements.map(a => {
+                const isUnlocked = unlocked.includes(a.id);
+                return `
+                    <div class="col-md-6 col-lg-3">
+                        <div class="achievement-card ${isUnlocked ? 'unlocked' : 'locked'}" title="${isUnlocked ? 'Đã mở khóa!' : 'Chưa mở khóa'}">
+                            ${isUnlocked ? '<div class="ribbon">Đã Mở</div>' : ''}
+                            <div class="achievement-icon" style="color:${a.color};">
+                                <i class="fas ${a.icon}"></i>
+                            </div>
+                            <h5 class="fw-bold mb-1">${a.name}</h5>
+                            <p class="text-muted small mb-2">${a.desc}</p>
+                            <span class="badge bg-warning text-dark"><i class="fas fa-star me-1"></i>${a.points} điểm</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Stats
+            const unlockedCount = unlocked.length;
+            const totalPts = achievements.filter(a => unlocked.includes(a.id)).reduce((s, a) => s + a.points, 0);
+            const pct = (unlockedCount / achievements.length) * 100;
+            const levelPts = totalPts % 100;
+
+            document.getElementById('totalAchievements').textContent  = achievements.length;
+            document.getElementById('unlockedAchievements').textContent = unlockedCount;
+            document.getElementById('points').textContent             = totalPts;
+            document.getElementById('level').textContent              = Math.floor(totalPts / 100) + 1;
+            document.getElementById('achievementProgress').textContent = Math.round(pct) + '%';
+            document.getElementById('levelProgress').textContent      = levelPts + ' / 100 điểm';
+            document.getElementById('levelBar').style.width           = levelPts + '%';
+
+            // SVG ring
+            const circumference = 2 * Math.PI * 70;
+            document.getElementById('progressCircle').style.strokeDashoffset = circumference - (pct / 100) * circumference;
+        }
+
+        renderAchievements();
+    </script>
+</body>
+</html>

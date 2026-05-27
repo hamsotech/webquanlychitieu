@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài Đặt - MoneyTracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-wallet"></i> MoneyTracker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-chart-line"></i> Quản Lý</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tips.html">Mẹo Tiết Kiệm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Tài Khoản</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="settings.html"><i class="fas fa-cog"></i> Cài Đặt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng Xuất</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="dark-mode-toggle"><i class="fas fa-moon"></i><span> Tối</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container settings-container">
+
+        <!-- Header -->
+        <div class="settings-header">
+            <h4 class="fw-bold mb-1"><i class="fas fa-cog me-2"></i>Cài Đặt</h4>
+            <p class="mb-0 opacity-85">Tuỳ chỉnh ứng dụng theo sở thích của bạn</p>
+        </div>
+
+        <div class="row">
+            <!-- Sidebar nav -->
+            <div class="col-lg-3 mb-3">
+                <div class="settings-nav">
+                    <a class="settings-nav-item active" href="#" onclick="showPanel('appearance', this)">
+                        <div class="nav-icon"><i class="fas fa-palette"></i></div>
+                        <div>
+                            <div class="fw-semibold">Giao Diện</div>
+                            <div class="small opacity-75">Màu sắc, dark mode</div>
+                        </div>
+                    </a>
+                    <a class="settings-nav-item" href="#" onclick="showPanel('notifications', this)">
+                        <div class="nav-icon"><i class="fas fa-bell"></i></div>
+                        <div>
+                            <div class="fw-semibold">Thông Báo</div>
+                            <div class="small opacity-75">Tuỳ chỉnh thông báo</div>
+                        </div>
+                    </a>
+                    <a class="settings-nav-item" href="#" onclick="showPanel('finance', this)">
+                        <div class="nav-icon"><i class="fas fa-coins"></i></div>
+                        <div>
+                            <div class="fw-semibold">Tài Chính</div>
+                            <div class="small opacity-75">Ngân sách, mục tiêu</div>
+                        </div>
+                    </a>
+                    <a class="settings-nav-item" href="#" onclick="showPanel('privacy', this)">
+                        <div class="nav-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div>
+                            <div class="fw-semibold">Bảo Mật & Riêng Tư</div>
+                            <div class="small opacity-75">Quyền truy cập, dữ liệu</div>
+                        </div>
+                    </a>
+                    <a class="settings-nav-item" href="#" onclick="showPanel('data', this)">
+                        <div class="nav-icon"><i class="fas fa-database"></i></div>
+                        <div>
+                            <div class="fw-semibold">Dữ Liệu</div>
+                            <div class="small opacity-75">Sao lưu, xóa dữ liệu</div>
+                        </div>
+                    </a>
+                    <a class="settings-nav-item" href="#" onclick="showPanel('about', this)">
+                        <div class="nav-icon"><i class="fas fa-info-circle"></i></div>
+                        <div>
+                            <div class="fw-semibold">Về Ứng Dụng</div>
+                            <div class="small opacity-75">Phiên bản, liên hệ</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Panels -->
+            <div class="col-lg-9">
+
+                <!-- Appearance -->
+                <div class="settings-panel" id="panel-appearance">
+                    <div class="settings-panel-title"><i class="fas fa-palette me-2 text-primary"></i>Giao Diện</div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Chế Độ Tối (Dark Mode)</div>
+                            <div class="settings-row-desc">Giao diện tối giúp giảm mỏi mắt trong điều kiện thiếu sáng</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" id="toggleDarkMode" onchange="handleDarkModeToggle(this)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Hiệu Ứng Chuyển Động</div>
+                            <div class="settings-row-desc">Bật/tắt các animation và hiệu ứng giao diện</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" id="toggleAnimations" checked onchange="saveSetting('animations', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Ngôn Ngữ</div>
+                            <div class="settings-row-desc">Ngôn ngữ hiển thị của ứng dụng</div>
+                        </div>
+                        <select class="form-select w-auto ms-3" onchange="saveSetting('language', this.value)">
+                            <option value="vi" selected>🇻🇳 Tiếng Việt</option>
+                            <option value="en">🇬🇧 English</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Đơn Vị Tiền Tệ</div>
+                            <div class="settings-row-desc">Đơn vị tiền tệ hiển thị mặc định</div>
+                        </div>
+                        <select class="form-select w-auto ms-3" onchange="saveSetting('currency', this.value)">
+                            <option value="VND" selected>VNĐ (₫)</option>
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="settings-panel" id="panel-notifications" style="display:none;">
+                    <div class="settings-panel-title"><i class="fas fa-bell me-2 text-warning"></i>Thông Báo</div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Thông Báo Nhắc Chi Tiêu</div>
+                            <div class="settings-row-desc">Nhắc nhở ghi lại chi tiêu hàng ngày</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" checked onchange="saveSetting('notifyExpense', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Cảnh Báo Vượt Ngân Sách</div>
+                            <div class="settings-row-desc">Thông báo khi chi tiêu vượt mức đặt ra</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" checked onchange="saveSetting('notifyBudget', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Thông Báo Thành Tựu</div>
+                            <div class="settings-row-desc">Nhận thông báo khi đạt được huy hiệu mới</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" checked onchange="saveSetting('notifyAchievement', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Email Báo Cáo Hàng Tháng</div>
+                            <div class="settings-row-desc">Nhận email tóm tắt chi tiêu hàng tháng</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" onchange="saveSetting('notifyMonthly', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Finance -->
+                <div class="settings-panel" id="panel-finance" style="display:none;">
+                    <div class="settings-panel-title"><i class="fas fa-coins me-2 text-success"></i>Tài Chính</div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Ngân Sách Hàng Tháng (VNĐ)</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-wallet"></i></span>
+                            <input type="number" class="form-control" id="monthlyBudget" placeholder="10,000,000" min="0">
+                            <button class="btn btn-primary" onclick="saveBudget()">Lưu</button>
+                        </div>
+                        <div class="form-text">Ngân sách hiện tại: <strong id="currentBudget">Chưa đặt</strong></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Mục Tiêu Tiết Kiệm (VNĐ)</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-piggy-bank"></i></span>
+                            <input type="number" class="form-control" id="savingsGoal" placeholder="50,000,000" min="0">
+                            <button class="btn btn-primary" onclick="saveGoal()">Lưu</button>
+                        </div>
+                        <div class="form-text">Mục tiêu hiện tại: <strong id="currentGoal">Chưa đặt</strong></div>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Tuần Bắt Đầu Từ</div>
+                            <div class="settings-row-desc">Ngày bắt đầu tuần trong báo cáo</div>
+                        </div>
+                        <select class="form-select w-auto ms-3">
+                            <option>Thứ Hai</option>
+                            <option>Chủ Nhật</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Privacy -->
+                <div class="settings-panel" id="panel-privacy" style="display:none;">
+                    <div class="settings-panel-title"><i class="fas fa-shield-alt me-2 text-danger"></i>Bảo Mật & Riêng Tư</div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Xác Thực Hai Yếu Tố (2FA)</div>
+                            <div class="settings-row-desc">Tăng cường bảo mật tài khoản</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" onchange="saveSetting('2fa', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Tự Động Đăng Xuất</div>
+                            <div class="settings-row-desc">Đăng xuất sau thời gian không hoạt động</div>
+                        </div>
+                        <select class="form-select w-auto ms-3" onchange="saveSetting('autoLogout', this.value)">
+                            <option value="never">Không bao giờ</option>
+                            <option value="30">30 phút</option>
+                            <option value="60">1 giờ</option>
+                            <option value="240">4 giờ</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-row">
+                        <div class="settings-row-info">
+                            <div class="settings-row-label">Ẩn Số Dư Trên Dashboard</div>
+                            <div class="settings-row-desc">Che số tiền khi có người nhìn màn hình</div>
+                        </div>
+                        <label class="toggle-switch ms-3">
+                            <input type="checkbox" onchange="saveSetting('hideBalance', this.checked)">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="mt-3">
+                        <a href="profile.html" class="btn btn-outline-primary">
+                            <i class="fas fa-key"></i> Đổi Mật Khẩu
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Data -->
+                <div class="settings-panel" id="panel-data" style="display:none;">
+                    <div class="settings-panel-title"><i class="fas fa-database me-2 text-info"></i>Dữ Liệu</div>
+
+                    <div class="d-flex gap-2 flex-wrap mb-4">
+                        <button class="btn btn-outline-success" onclick="exportJSON()">
+                            <i class="fas fa-file-export"></i> Xuất JSON
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="exportCSV()">
+                            <i class="fas fa-file-csv"></i> Xuất CSV
+                        </button>
+                    </div>
+
+                    <div class="danger-zone">
+                        <div class="danger-zone-title"><i class="fas fa-exclamation-triangle me-1"></i> Vùng Nguy Hiểm</div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-outline-danger btn-sm" onclick="clearTransactions()">
+                                <i class="fas fa-trash"></i> Xóa Toàn Bộ Giao Dịch
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="clearAllData()">
+                                <i class="fas fa-bomb"></i> Xóa Tất Cả Dữ Liệu
+                            </button>
+                        </div>
+                        <p class="small text-muted mt-2 mb-0">Hành động này không thể hoàn tác!</p>
+                    </div>
+                </div>
+
+                <!-- About -->
+                <div class="settings-panel" id="panel-about" style="display:none;">
+                    <div class="settings-panel-title"><i class="fas fa-info-circle me-2 text-primary"></i>Về Ứng Dụng</div>
+                    <div class="text-center py-3">
+                        <div style="width:70px;height:70px;border-radius:20px;background:linear-gradient(135deg,#667eea,#764ba2);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;">
+                            <i class="fas fa-wallet fa-2x text-white"></i>
+                        </div>
+                        <h5 class="fw-bold">MoneyTracker</h5>
+                        <p class="text-muted">Phiên bản 2.0.0</p>
+                    </div>
+                    <div class="info-row"><span class="info-label">Phiên bản</span><span class="info-value">2.0.0</span></div>
+                    <div class="info-row"><span class="info-label">Cập nhật lần cuối</span><span class="info-value">2024</span></div>
+                    <div class="info-row"><span class="info-label">Nhà phát triển</span><span class="info-value">MoneyTracker Team</span></div>
+                    <div class="info-row"><span class="info-label">Liên hệ</span><span class="info-value"><a href="mailto:support@moneytracker.vn">support@moneytracker.vn</a></span></div>
+                    <div class="mt-3 d-flex gap-2 flex-wrap">
+                        <a href="#" class="btn btn-outline-secondary btn-sm"><i class="fas fa-file-alt"></i> Điều Khoản Dịch Vụ</a>
+                        <a href="#" class="btn btn-outline-secondary btn-sm"><i class="fas fa-user-secret"></i> Chính Sách Riêng Tư</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-3 mt-4">
+        <div class="container text-center">
+            <p class="mb-0 opacity-75">&copy; 2024 MoneyTracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        if (localStorage.getItem('isLoggedIn') !== 'true') window.location.href = 'login.html';
+        const currentUser = localStorage.getItem('currentUser');
+
+        function showPanel(name, el) {
+            event && event.preventDefault();
+            document.querySelectorAll('.settings-panel').forEach(p => p.style.display = 'none');
+            document.querySelectorAll('.settings-nav-item').forEach(a => a.classList.remove('active'));
+            document.getElementById('panel-' + name).style.display = 'block';
+            if (el) el.classList.add('active');
+        }
+
+        // Sync dark mode toggle with current state
+        function syncDarkToggle() {
+            const isDark = localStorage.getItem('mt_theme') === 'dark';
+            const cb = document.getElementById('toggleDarkMode');
+            if (cb) cb.checked = isDark;
+        }
+
+        function handleDarkModeToggle(cb) {
+            ThemeManager.toggle();
+        }
+
+        function saveSetting(key, value) {
+            const settings = JSON.parse(localStorage.getItem('mt_settings') || '{}');
+            settings[key] = value;
+            localStorage.setItem('mt_settings', JSON.stringify(settings));
+            NotificationSystem.show('Đã lưu cài đặt!', 'success');
+        }
+
+        function saveBudget() {
+            const val = document.getElementById('monthlyBudget').value;
+            if (!val) { NotificationSystem.show('Vui lòng nhập số tiền', 'warning'); return; }
+            localStorage.setItem('mt_budget_' + currentUser, val);
+            document.getElementById('currentBudget').textContent = parseInt(val).toLocaleString('vi-VN') + ' đ';
+            NotificationSystem.show('Ngân sách đã được lưu!', 'success');
+        }
+
+        function saveGoal() {
+            const val = document.getElementById('savingsGoal').value;
+            if (!val) { NotificationSystem.show('Vui lòng nhập số tiền', 'warning'); return; }
+            localStorage.setItem('mt_goal_' + currentUser, val);
+            document.getElementById('currentGoal').textContent = parseInt(val).toLocaleString('vi-VN') + ' đ';
+            NotificationSystem.show('Mục tiêu tiết kiệm đã được lưu!', 'success');
+        }
+
+        function exportJSON() {
+            const data = {
+                transactions: JSON.parse(localStorage.getItem('transactions_' + currentUser)) || []
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = 'moneytracker.json'; a.click();
+            NotificationSystem.show('Đã xuất file JSON!', 'success');
+        }
+
+        function exportCSV() {
+            const txs = JSON.parse(localStorage.getItem('transactions_' + currentUser)) || [];
+            const header = 'Loại,Danh Mục,Số Tiền,Ngày,Ghi Chú\n';
+            const rows = txs.map(t => `${t.type},${t.category},${t.amount},${t.date},"${t.note}"`).join('\n');
+            const blob = new Blob(['\ufeff' + header + rows], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+            a.download = 'moneytracker.csv'; a.click();
+            NotificationSystem.show('Đã xuất file CSV!', 'success');
+        }
+
+        function clearTransactions() {
+            if (confirm('Xóa toàn bộ giao dịch? Không thể hoàn tác!')) {
+                localStorage.removeItem('transactions_' + currentUser);
+                NotificationSystem.show('Đã xóa toàn bộ giao dịch', 'success');
+            }
+        }
+
+        function clearAllData() {
+            if (confirm('Xóa TẤT CẢ dữ liệu? Không thể hoàn tác!')) {
+                localStorage.clear();
+                window.location.href = 'index.html';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+
+        // Load saved settings on page open
+        (function loadSettings() {
+            const budget = localStorage.getItem('mt_budget_' + currentUser);
+            const goal   = localStorage.getItem('mt_goal_' + currentUser);
+            if (budget) {
+                document.getElementById('monthlyBudget').value = budget;
+                document.getElementById('currentBudget').textContent = parseInt(budget).toLocaleString('vi-VN') + ' đ';
+            }
+            if (goal) {
+                document.getElementById('savingsGoal').value = goal;
+                document.getElementById('currentGoal').textContent = parseInt(goal).toLocaleString('vi-VN') + ' đ';
+            }
+            syncDarkToggle();
+        })();
+    </script>
+</body>
+</html>

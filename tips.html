@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mẹo Tiết Kiệm - MoneyTracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html"><i class="fas fa-wallet"></i> MoneyTracker</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fas fa-chart-line"></i> Quản Lý</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="tips.html"><i class="fas fa-lightbulb"></i> Mẹo Tiết Kiệm</a></li>
+                    <li class="nav-item"><a class="nav-link" href="achievements.html"><i class="fas fa-trophy"></i> Thành Tựu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html"><i class="fas fa-user"></i> Tài Khoản</a></li>
+                    <li class="nav-item"><a class="nav-link" href="settings.html"><i class="fas fa-cog"></i> Cài Đặt</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home"></i> Trang Chủ</a></li>
+                    <li class="nav-item ms-lg-2">
+                        <button class="dark-mode-toggle"><i class="fas fa-moon"></i><span> Tối</span></button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-12 mb-4">
+                <h1><i class="fas fa-lightbulb text-warning"></i> Mẹo Tiết Kiệm</h1>
+                <p class="text-muted">Chia sẻ và học hỏi kinh nghiệm tiết kiệm từ cộng đồng</p>
+            </div>
+        </div>
+
+        <!-- Chia sẻ mẹo -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-pen me-1 text-primary"></i> Chia Sẻ Mẹo Của Bạn</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="tipForm">
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="tipTitle" placeholder="Tiêu đề mẹo tiết kiệm..." required>
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" id="tipContent" rows="3" placeholder="Nội dung chi tiết..." required></textarea>
+                            </div>
+                            <div class="row g-3 align-items-end">
+                                <div class="col-md-6">
+                                    <select class="form-select" id="tipCategory">
+                                        <option value="food">🍜 Ăn Uống</option>
+                                        <option value="shopping">🛍️ Mua Sắm</option>
+                                        <option value="transport">🚗 Di Chuyển</option>
+                                        <option value="lifestyle">🏠 Sinh Hoạt</option>
+                                        <option value="investment">📈 Đầu Tư</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="fas fa-share"></i> Chia Sẻ
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter buttons -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="btn-group flex-wrap" role="group">
+                    <button class="btn btn-outline-primary active" onclick="filterTips('all', this)">Tất Cả</button>
+                    <button class="btn btn-outline-primary" onclick="filterTips('food', this)">🍜 Ăn Uống</button>
+                    <button class="btn btn-outline-primary" onclick="filterTips('shopping', this)">🛍️ Mua Sắm</button>
+                    <button class="btn btn-outline-primary" onclick="filterTips('transport', this)">🚗 Di Chuyển</button>
+                    <button class="btn btn-outline-primary" onclick="filterTips('lifestyle', this)">🏠 Sinh Hoạt</button>
+                    <button class="btn btn-outline-primary" onclick="filterTips('investment', this)">📈 Đầu Tư</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips list -->
+        <div id="tipsList" class="row g-4"></div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="share-modal" id="shareModal">
+        <div class="share-content">
+            <h4 class="fw-bold mb-1"><i class="fas fa-share-alt me-2 text-primary"></i>Chia sẻ mẹo này</h4>
+            <p class="text-muted small mb-3" id="shareTitle"></p>
+            <div class="d-flex gap-3 mt-3">
+                <button class="btn btn-primary flex-fill" onclick="shareTo('facebook')">
+                    <i class="fab fa-facebook"></i> Facebook
+                </button>
+                <button class="btn btn-info text-white flex-fill" onclick="shareTo('twitter')">
+                    <i class="fab fa-twitter"></i> Twitter
+                </button>
+                <button class="btn btn-success flex-fill" onclick="copyLink()">
+                    <i class="fas fa-link"></i> Copy Link
+                </button>
+            </div>
+            <button class="btn btn-outline-secondary w-100 mt-3" onclick="closeModal()">
+                <i class="fas fa-times"></i> Đóng
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-3 mt-4">
+        <div class="container text-center">
+            <p class="mb-0 opacity-75">&copy; 2024 MoneyTracker. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        let tips = JSON.parse(localStorage.getItem('tips')) || [
+            { id: 1, title: 'Mang theo bình nước', content: 'Thay vì mua nước đóng chai, hãy mang theo bình nước riêng. Tiết kiệm được 50,000đ/tuần!', category: 'lifestyle', author: 'Admin', likes: 15, date: '2024-01-15' },
+            { id: 2, title: 'Nấu ăn tại nhà', content: 'Nấu ăn tại nhà thay vì ăn ngoài. Vừa tiết kiệm vừa đảm bảo sức khỏe. Tiết kiệm khoảng 2–3 triệu/tháng.', category: 'food', author: 'Nguyễn A', likes: 23, date: '2024-01-14' },
+            { id: 3, title: 'Đi xe bus thay vì taxi', content: 'Sử dụng phương tiện công cộng giúp tiết kiệm 500,000đ/tháng và thân thiện với môi trường.', category: 'transport', author: 'Trần B', likes: 18, date: '2024-01-13' },
+            { id: 4, title: 'Quy tắc 50/30/20', content: '50% thu nhập cho nhu cầu thiết yếu, 30% cho mong muốn cá nhân, 20% để tiết kiệm và đầu tư.', category: 'investment', author: 'Admin', likes: 42, date: '2024-01-12' },
+            { id: 5, title: 'Lập danh sách mua sắm', content: 'Luôn lập danh sách trước khi đi mua sắm để tránh mua những thứ không cần thiết.', category: 'shopping', author: 'Lê C', likes: 31, date: '2024-01-11' }
+        ];
+
+        let likedTips = JSON.parse(localStorage.getItem('likedTips')) || [];
+        let currentShareId = null;
+
+        function getCategoryName(cat) {
+            return { food: '🍜 Ăn Uống', shopping: '🛍️ Mua Sắm', transport: '🚗 Di Chuyển', lifestyle: '🏠 Sinh Hoạt', investment: '📈 Đầu Tư' }[cat] || cat;
+        }
+
+        function renderTips(filter = 'all') {
+            const filtered = filter === 'all' ? tips : tips.filter(t => t.category === filter);
+            const container = document.getElementById('tipsList');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center py-5 text-muted"><i class="fas fa-search fa-3x mb-3 d-block"></i>Chưa có mẹo nào trong danh mục này</div>';
+                return;
+            }
+
+            container.innerHTML = filtered.map(tip => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card tip-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="badge bg-primary">${getCategoryName(tip.category)}</span>
+                                <small class="text-muted">${tip.date}</small>
+                            </div>
+                            <h5 class="card-title fw-bold">${tip.title}</h5>
+                            <p class="card-text text-muted">${tip.content}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3 pt-2" style="border-top:1px solid var(--border-card);">
+                                <small class="text-muted"><i class="fas fa-user-circle me-1"></i>${tip.author}</small>
+                                <div class="d-flex gap-3 align-items-center">
+                                    <span class="like-btn ${likedTips.includes(tip.id) ? 'liked' : ''}" onclick="likeTip(${tip.id})" title="Thích">
+                                        <i class="fas fa-heart"></i> <span id="likes-${tip.id}">${tip.likes}</span>
+                                    </span>
+                                    <span style="cursor:pointer;color:var(--text-secondary);" onclick="openShareModal(${tip.id}, '${tip.title.replace(/'/g,'\\\'')}')" title="Chia sẻ">
+                                        <i class="fas fa-share-alt"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterTips(category, btn) {
+            document.querySelectorAll('.btn-group button').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderTips(category);
+        }
+
+        function likeTip(id) {
+            const tip = tips.find(t => t.id === id);
+            if (!tip) return;
+            const idx = likedTips.indexOf(id);
+            if (idx === -1) {
+                likedTips.push(id);
+                tip.likes++;
+            } else {
+                likedTips.splice(idx, 1);
+                tip.likes--;
+            }
+            localStorage.setItem('likedTips', JSON.stringify(likedTips));
+            localStorage.setItem('tips', JSON.stringify(tips));
+            const likeEl = document.getElementById('likes-' + id);
+            const btn = likeEl?.closest('.like-btn');
+            if (likeEl) likeEl.textContent = tip.likes;
+            if (btn) btn.classList.toggle('liked', likedTips.includes(id));
+        }
+
+        function openShareModal(id, title) {
+            currentShareId = id;
+            document.getElementById('shareTitle').textContent = title;
+            document.getElementById('shareModal').classList.add('show');
+        }
+
+        function closeModal() {
+            document.getElementById('shareModal').classList.remove('show');
+        }
+
+        function shareTo(platform) {
+            NotificationSystem.show('Chia sẻ lên ' + platform + ' (Chức năng demo)', 'info');
+            closeModal();
+        }
+
+        function copyLink() {
+            navigator.clipboard?.writeText(window.location.href + '#tip-' + currentShareId)
+                .then(() => NotificationSystem.show('Đã sao chép liên kết!', 'success'))
+                .catch(() => NotificationSystem.show('Đã sao chép liên kết!', 'success'));
+            closeModal();
+        }
+
+        // Close modal when clicking backdrop
+        document.getElementById('shareModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.getElementById('tipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const currentUser = localStorage.getItem('currentUser');
+            const userData = currentUser ? JSON.parse(localStorage.getItem('user_' + currentUser)) : null;
+
+            const newTip = {
+                id:       Date.now(),
+                title:    document.getElementById('tipTitle').value.trim(),
+                content:  document.getElementById('tipContent').value.trim(),
+                category: document.getElementById('tipCategory').value,
+                author:   userData ? (userData.firstName + ' ' + userData.lastName).trim() : 'Người dùng',
+                likes:    0,
+                date:     new Date().toISOString().split('T')[0]
+            };
+
+            tips.unshift(newTip);
+            localStorage.setItem('tips', JSON.stringify(tips));
+            renderTips();
+            this.reset();
+            NotificationSystem.show('Đã chia sẻ mẹo thành công!', 'success');
+        });
+
+        renderTips();
+    </script>
+</body>
+</html>

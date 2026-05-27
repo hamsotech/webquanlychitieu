@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập - MoneyTracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="login-card">
+                        <div class="login-card-header">
+                            <i class="fas fa-wallet fa-3x mb-3"></i>
+                            <h2 class="fw-bold">Đăng Nhập</h2>
+                            <p class="mb-0 opacity-85">Chào mừng trở lại!</p>
+                        </div>
+                        <div class="login-card-body">
+                            <form id="loginForm" novalidate>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="example@email.com" required>
+                                    <div class="error-message" id="emailError"></div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Mật Khẩu</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="password" placeholder="Nhập mật khẩu" required>
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" tabindex="-1">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="error-message" id="passwordError"></div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="form-check mb-0">
+                                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                                        <label class="form-check-label">Ghi nhớ đăng nhập</label>
+                                    </div>
+                                    <a href="forgot-password.html" class="small">Quên mật khẩu?</a>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                                    <i class="fas fa-sign-in-alt"></i> Đăng Nhập
+                                </button>
+                                <hr>
+                                <div class="text-center">
+                                    <p class="mb-1">Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+                                    <a href="index.html"><i class="fas fa-home"></i> Về trang chủ</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- Dark mode toggle at bottom -->
+                    <div class="text-center mt-3">
+                        <button class="dark-mode-toggle" style="border-color:rgba(255,255,255,0.6);">
+                            <i class="fas fa-moon"></i><span> Tối</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const pwd = document.getElementById('password');
+            const icon = this.querySelector('i');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                pwd.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email    = document.getElementById('email');
+            const password = document.getElementById('password');
+            const emailErr = document.getElementById('emailError');
+            const pwdErr   = document.getElementById('passwordError');
+            let isValid = true;
+
+            emailErr.classList.remove('show');
+            pwdErr.classList.remove('show');
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email.value.trim()) {
+                emailErr.textContent = 'Vui lòng nhập email';
+                emailErr.classList.add('show'); isValid = false;
+            } else if (!emailRegex.test(email.value)) {
+                emailErr.textContent = 'Email không hợp lệ';
+                emailErr.classList.add('show'); isValid = false;
+            }
+
+            if (!password.value.trim()) {
+                pwdErr.textContent = 'Vui lòng nhập mật khẩu';
+                pwdErr.classList.add('show'); isValid = false;
+            } else if (password.value.length < 6) {
+                pwdErr.textContent = 'Mật khẩu phải có ít nhất 6 ký tự';
+                pwdErr.classList.add('show'); isValid = false;
+            }
+
+            if (isValid) {
+                const savedUser = localStorage.getItem('user_' + email.value);
+                if (savedUser) {
+                    const userData = JSON.parse(savedUser);
+                    if (userData.password === password.value) {
+                        localStorage.setItem('currentUser', email.value);
+                        localStorage.setItem('isLoggedIn', 'true');
+                        NotificationSystem.show('Đăng nhập thành công!', 'success');
+                        setTimeout(() => window.location.href = 'dashboard.html', 1000);
+                    } else {
+                        pwdErr.textContent = 'Mật khẩu không đúng';
+                        pwdErr.classList.add('show');
+                    }
+                } else {
+                    emailErr.textContent = 'Email chưa được đăng ký';
+                    emailErr.classList.add('show');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
